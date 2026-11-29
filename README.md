@@ -29,13 +29,98 @@ Step 7: Save and run the application.
 ```
 /*
 Program to print the avaliable sensor in android mobile devices”.
-Developed by:
-Registeration Number :
+Developed by:G RAMANUJAM
+Registeration Number :212224240129
 */
+```
+# MainActivity.java
+``` java
+package com.example.sensorlist;
+
+import android.hardware.Sensor;
+import android.hardware.SensorManager;
+import android.os.Bundle;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class MainActivity extends AppCompatActivity {
+
+    ListView listViewSensors;
+    SensorManager sensorManager;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        setContentView(R.layout.activity_main);
+
+        // Connect ListView with XML
+        listViewSensors = findViewById(R.id.listViewSensors);
+
+        // Get Sensor Manager
+        sensorManager = (SensorManager)
+                getSystemService(SENSOR_SERVICE);
+
+        // Get all sensors available in the device
+        List<Sensor> sensors =
+                sensorManager.getSensorList(Sensor.TYPE_ALL);
+
+        // Create a list to store sensor names
+        ArrayList<String> sensorNames = new ArrayList<>();
+
+        // Add sensor names to the list
+        for (Sensor sensor : sensors) {
+            sensorNames.add(sensor.getName());
+        }
+
+        // Create adapter
+        ArrayAdapter<String> adapter =
+                new ArrayAdapter<>(
+                        this,
+                        android.R.layout.simple_list_item_1,
+                        sensorNames
+                );
+
+        // Display sensors in ListView
+        listViewSensors.setAdapter(adapter);
+    }
+}
+```
+# activity_main.xml
+```java
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Available Sensors"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp"/>
+
+    <ListView
+        android:id="@+id/listViewSensors"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+</LinearLayout>
 ```
 
 ## OUTPUT
 
+<img width="1910" height="1136" alt="Screenshot 2026-11-29 094438" src="https://github.com/user-attachments/assets/607afd15-9901-4fcc-a2cd-7edf22ef705d" />
 
 
 
